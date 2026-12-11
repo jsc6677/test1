@@ -1,0 +1,26 @@
+# AI Skills — 统一技能仓库
+
+这是 eton 所有 AI 工具共用的技能唯一源头。新增或修改技能，只改这里一份，其他工具从这里同步，不再每个工具手动添加。
+
+## 结构
+
+- `skills/` — 每个技能一个文件夹，里面是 `SKILL.md`（Agent Skills 开放格式，Claude Code / Codex / Cursor / Gemini CLI 等都认）
+- `context/` — 共用上下文：生意背景、规矩，所有 AI 读同一份
+- `AGENTS.md` — 给所有 AI 的总说明
+
+## 已有技能
+
+- `zhonghe-export-workflow` — 义乌中和外贸流程：询盘、背调、开发信、WhatsApp 接待、报价跟进
+- `find-skills` — 去 GitHub 找技能、核实来源后再安装
+
+## 怎么同步到各工具
+
+1. 先把本仓库克隆到电脑上：`git clone https://github.com/jsc6677/test1.git`
+2. 支持本地技能文件夹的工具（Cursor 等）：把 `skills/` 里的技能文件夹软链接到该工具的技能目录，改源头一处、处处生效。
+3. Muse（ms）：跟 ms 说一声，ms 会把新技能同步进自己的 custom-skills。
+4. 封闭工具（ChatGPT 网页版、WorkBuddy 等）：让它读本仓库的 `AGENTS.md` 和对应 `SKILL.md`，或把内容粘贴进去。
+
+## 规矩
+
+- 不往仓库里放密码、密钥、验证码、个人邮箱密码等秘密。
+- 价格、库存、发货、付款等承诺，必须 eton 确认后才能对客人说。
