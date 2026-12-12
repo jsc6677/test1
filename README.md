@@ -13,6 +13,7 @@
 - `zhonghe-export-workflow` — 义乌中和外贸流程：询盘、背调、开发信、WhatsApp 接待、报价跟进
 - `find-skills` — 去 GitHub 找技能、核实来源后再安装
 - `voice-clone-tts` — 用一小段参考音频克隆声音说话（VoxCPM2）；预置游戏角色声音包为二进制/版权文件，未放进本仓库，只在 ms 本地技能里
+- `video-shotcraft` — 用 Remotion + 镜头配方卡做电影感产品/网站宣传片（Vincentwei1021/video-shotcraft，Apache-2.0）；本仓库只放 SKILL.md，完整资产（镜头卡、demo、模板、音效，约 49MB）只在 ms 本地技能 `~/workspace/custom-skills/video_shotcraft/`，其他工具要用请从上游仓库克隆
 
 ## 怎么同步到各工具
 
