@@ -6,6 +6,7 @@
 
 - `skills/` — 每个技能一个文件夹，里面是 `SKILL.md`（Agent Skills 开放格式，Claude Code / Codex / Cursor / Gemini CLI 等都认）
 - `context/` — 共用上下文：生意背景、规矩，所有 AI 读同一份
+- `video-templates/` — 视频模板库：eton 给的参照视频反向分析成的可复用模板（手提包多场景、水杯宣传片、静夜思动画、中合产品视频），做视频前先读索引 README
 - `AGENTS.md` — 给所有 AI 的总说明
 
 ## 已有技能
