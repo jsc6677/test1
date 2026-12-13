@@ -18,6 +18,8 @@
 - `openfilm` — 网页即视频：film.html + 每镜头 HTML 页，Studio 编辑器可手动改，`npx -y openfilm@0.5.5 film render` 渲染（openfilm/openfilm，MIT）；本仓库只放 SKILL.md
 - `grill-me` — 质询方案排查漏洞：决策树分轮提问，每问给推荐答案，事实 AI 自己查、决策 eton 定（mattpocock/skills，MIT）
 - `grill-with-docs` — 质询同时记录结论：术语随定随记进 GLOSSARY.md，难逆转的决策写 ADR 到 docs/adr/（mattpocock/skills，MIT）
+- `marketing-copywriting` — 受欢迎的文案：钩子公式、标题、去 AI 味、社媒内容支柱与 FB/IG/TikTok 打法（coreyhaines31/marketingskills social + copywriting，MIT）
+- `short-form-video-script` — 短视频详细执行文案：WATCH 框架、三轨节拍表，外加色彩/调色/滤镜/切点/字幕/渲染执行模板（social-media-skills/skills，MIT；执行模板为自加层）
 
 ## 怎么同步到各工具
 
