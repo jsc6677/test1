@@ -1,6 +1,6 @@
 ---
 name: voice-clone-tts
-description: Clone a voice from a short reference clip and speak any text with it, using VoxCPM2 through the free public OpenBMB demo. Use when the user wants a voice note / spoken audio in a specific person's voice, or wants to swap in a new reference clip to clone a different voice.
+description: Clone a voice from a short reference clip and speak any text with it, using VoxCPM2 through the free public OpenBMB demo, with a TTS-director layer that rewrites scripts for the ear (emotion beats, punctuation pauses, emphasis) before generating so delivery sounds human, not mechanical. Use when the user wants a voice note / spoken audio in a specific person's voice, narration or product-video voiceover, or wants to swap in a new reference clip to clone a different voice.
 ---
 
 # Voice Clone TTS (VoxCPM2)
@@ -63,6 +63,40 @@ python3 scripts/voxcpm_say.py \
 - `--mode control`: style-guided generation (`--control "语气描述"`). No prompt
   text needed, but the timbre match is noticeably weaker. Only use when the
   transcript is unknown.
+
+## TTS Director layer (mandatory before generating)
+
+Added 2026-12-13 at eton's request: adapt the `tts-director` method to this
+free pipeline — **no paid model** (no ElevenLabs/CosyVoice/MiniMax, no API
+key), and never paste their `[excited]`-style tags or SSML into spoken
+text; VoxCPM2 would read them aloud. Full playbook:
+[references/tts-director.md](references/tts-director.md). Summary:
+
+1. **Beat map** — split the script into beats (one idea / one breath each),
+   label every line `# ROLE ENERGY` (HOOK/SETUP/DETAIL/PROOF/TURN/CTA/CLOSE,
+   energy 1–5). Delivery change every 8–12 s; hook in the first beat, no
+   greeting.
+2. **Rewrite for the ear** — short sentences (≤15 Chinese chars or ≤12
+   English words per beat), spoken register, emphasis by word order and
+   short standalone sentences, numbers/units spelled out. Keep every fact;
+   never invent specs, prices or quantities while rewriting.
+3. **Punctuation is prosody** — `，` breath, `。` landing, `？` hook,
+   `！` budgeted (≤1 per 15 s), `……` at most once. No brackets, markdown,
+   emoji or stacked punctuation in spoken text.
+4. **Emotion in `--control`, not the text** — control mode gets one
+   concrete delivery description (pace + emotion + what to avoid, e.g.
+   不要播音腔）. Ultimate/clone mode: prosody comes from text + segmentation.
+5. **Segment for real pauses** — when timing matters (poetry, voiceover
+   locked to shots), generate beat by beat and join with measured ffmpeg
+   silence (~0.25 s normal, 0.5–0.8 s before TURN/CLOSE, ~1 s before 落款）.
+6. **Lint, then A/B the risky line** —
+   `python3 scripts/director_lint.py script.txt` (free, stdlib) catches
+   missing beat labels, leaked tags, long beats, exclamation overuse;
+   `--strip` prints speakable text for `voxcpm_say.py`. Generate the
+   riskiest beat first and check it before the full run.
+7. **Approval gate** — directing must not change meaning; copy under
+   eton's review includes the directed script (beats + energy + control
+   description) and generates only after he approves.
 
 ## Writing text for the voice
 

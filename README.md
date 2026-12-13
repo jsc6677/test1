@@ -12,7 +12,7 @@
 
 - `zhonghe-export-workflow` — 义乌中和外贸流程：询盘、背调、开发信、WhatsApp 接待、报价跟进
 - `find-skills` — 去 GitHub 找技能、核实来源后再安装
-- `voice-clone-tts` — 用一小段参考音频克隆声音说话（VoxCPM2）；预置游戏角色声音包为二进制/版权文件，未放进本仓库，只在 ms 本地技能里
+- `voice-clone-tts` — 用一小段参考音频克隆声音说话（VoxCPM2，免费）；含 TTS 导演层（情绪节拍/断句停顿/加重，配音前先导演文案，见 skills/voice-clone-tts/references/tts-director.md，不用付费模型）；预置游戏角色声音包为二进制/版权文件，未放进本仓库，只在 ms 本地技能里
 - `video-shotcraft` — 用 Remotion + 镜头配方卡做电影感产品/网站宣传片（Vincentwei1021/video-shotcraft，Apache-2.0）；本仓库只放 SKILL.md，完整资产（镜头卡、demo、模板、音效，约 49MB）只在 ms 本地技能 `~/workspace/custom-skills/video_shotcraft/`，其他工具要用请从上游仓库克隆
 - `video-talkcraft` — 口播/旁白视频：稿子+成品配音→字级时间戳→分镜→Remotion 成片，108 张动效卡（Vincentwei1021/video-talkcraft）；本仓库只放 SKILL.md，完整资产（动效卡、demo、模板、脚本，约 38MB）只在 ms 本地技能 `~/workspace/custom-skills/video_talkcraft/`，其他工具要用请从上游仓库克隆
 - `openfilm` — 网页即视频：film.html + 每镜头 HTML 页，Studio 编辑器可手动改，`npx -y openfilm@0.5.5 film render` 渲染（openfilm/openfilm，MIT）；本仓库只放 SKILL.md
